@@ -1,2 +1,15 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<svelte:head>
+	<title>Blake's A+ To-Do App</title>
+</svelte:head>
+
+<div class="hero min-h-[70vh]">
+	<div class="hero-content text-center">
+		<div class="max-w-md">
+			<h1 class="text-4xl font-bold">Blake's A+ To-Do App</h1>
+			<p class="py-6 text-base-content/70">
+				Sign in to see your to-dos.
+			</p>
+			<button class="btn btn-neutral">Sign in with Google</button>
+		</div>
+	</div>
+</div>
