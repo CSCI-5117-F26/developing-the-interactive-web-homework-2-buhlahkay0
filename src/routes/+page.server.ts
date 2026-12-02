@@ -1,9 +1,8 @@
+import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (locals.user) {
-		return { email: locals.user.email };
+		redirect(303, '/todos');
 	}
-
-	return { email: null };
 };
