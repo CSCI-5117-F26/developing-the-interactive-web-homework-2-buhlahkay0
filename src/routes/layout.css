@@ -9,10 +9,10 @@
 @plugin "daisyui/theme" {
 	name: "light";
 	default: true;
-	--color-base-content: #18181b;
-	--color-primary: #4f46e5;
+	--color-base-content: #1a1a1a;
+	--color-primary: #2ea7ff;
 	--color-primary-content: #ffffff;
-	--color-neutral: #18181b;
+	--color-neutral: #1a1a1a;
 	--color-neutral-content: #ffffff;
 	--radius-field: 0.5rem;
 	--radius-box: 0.75rem;
