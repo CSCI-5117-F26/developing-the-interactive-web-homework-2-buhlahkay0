@@ -26,6 +26,6 @@
 	{/if}
 </div>
 
-<main class="mx-auto max-w-2xl p-4">
+<main>
 	{@render children()}
 </main>

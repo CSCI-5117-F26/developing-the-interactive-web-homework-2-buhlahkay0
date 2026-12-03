@@ -2,6 +2,7 @@
 	import type { PageProps } from './$types';
 	import { enhance } from '$app/forms';
 	import TodoList from '#lib/components/TodoList.svelte';
+	import ViewSwitcher from '#lib/components/ViewSwitcher.svelte';
 
 	let { data, form }: PageProps = $props();
 </script>
@@ -35,3 +36,5 @@
 {:else}
 	<TodoList todos={data.todos} done={false} />
 {/if}
+
+<ViewSwitcher label="All to-dos" />

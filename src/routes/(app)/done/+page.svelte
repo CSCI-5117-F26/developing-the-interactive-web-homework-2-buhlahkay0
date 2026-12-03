@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import TodoList from '#lib/components/TodoList.svelte';
+	import ViewSwitcher from '#lib/components/ViewSwitcher.svelte';
 
 	let { data }: PageProps = $props();
 </script>
@@ -19,3 +20,5 @@
 {:else}
 	<TodoList todos={data.todos} done={true} />
 {/if}
+
+<ViewSwitcher label="Done" />
