@@ -20,6 +20,16 @@
 <form method="POST" action="?/save" class="mt-4">
 	<textarea name="text" rows="6" class="textarea w-full">{data.todo.text}</textarea>
 
+	<label for="category" class="mt-2 block text-sm font-semibold">Category</label>
+	<select id="category" name="categoryId" class="select mt-1 w-full">
+		<option value="">No category</option>
+		{#each data.categories as category (category.id)}
+			<option value={category.id} selected={category.id === data.todo.categoryId}>
+				{category.name}
+			</option>
+		{/each}
+	</select>
+
 	{#if form?.error}
 		<p class="pt-2 text-sm text-error">{form.error}</p>
 	{/if}

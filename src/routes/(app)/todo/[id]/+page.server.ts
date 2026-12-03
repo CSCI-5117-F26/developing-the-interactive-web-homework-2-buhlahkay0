@@ -2,6 +2,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { ObjectId } from 'mongodb';
 import { db } from '#lib/server/db.js';
+import { findCategory } from '#lib/server/categories.js';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	if (!locals.user) {
@@ -47,11 +48,21 @@ export const actions: Actions = {
 			return fail(400, { error: 'A to-do item cannot be empty.' });
 		}
 
+		const categoryValue = formData.get('categoryId');
+		let categoryId = null;
+		if (typeof categoryValue === 'string' && categoryValue !== '') {
+			const category = await findCategory(categoryValue, locals.user.id);
+			if (!category) {
+				return fail(400, { error: 'Could not find that category.' });
+			}
+			categoryId = category.id;
+		}
+
 		const result = await db
 			.collection('todos')
 			.updateOne(
 				{ _id: new ObjectId(params.id), userId: locals.user.id },
-				{ $set: { text: text.trim() } }
+				{ $set: { text: text.trim(), categoryId: categoryId } }
 			);
 
 		if (result.matchedCount === 0) {
