@@ -23,4 +23,4 @@ Please fill out all of the following sections to help us grade your submission:
 
 Utilizes Tailwind and DaisyUI as CSS frameworks.
 
-To delete a category, you must seletc the category first where you'll see a trash cion in the top right. My interpretation of the requirements was that this still counts and I decided to go with it since it seemed like mroe attractive UI and worked with the DaisyUI framework better.
+To delete a category, you must select the category first where you'll see a trash icon in the top right. My interpretation of the requirements was that this still counts, and I decided to go with it since it seemed like a more attractive UI and worked with the DaisyUI framework better.
