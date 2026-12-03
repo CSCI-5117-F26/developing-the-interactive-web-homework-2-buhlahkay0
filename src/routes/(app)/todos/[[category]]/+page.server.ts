@@ -1,18 +1,29 @@
-import { fail, redirect } from '@sveltejs/kit';
+import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { ObjectId } from 'mongodb';
 import { db } from '#lib/server/db.js';
+import { findCategory } from '#lib/server/categories.js';
 
-export const load: PageServerLoad = async ({ locals }) => {
+export const load: PageServerLoad = async ({ params, locals }) => {
 	if (!locals.user) {
 		redirect(303, '/');
 	}
 
-	const results = await db
-		.collection('todos')
-		.find({ userId: locals.user.id, done: false })
-		.sort({ createdAt: -1 })
-		.toArray();
+	const filter: { userId: string; done: boolean; categoryId?: string } = {
+		userId: locals.user.id,
+		done: false
+	};
+
+	let category = null;
+	if (params.category) {
+		category = await findCategory(params.category, locals.user.id);
+		if (!category) {
+			error(404, 'Not found');
+		}
+		filter.categoryId = category.id;
+	}
+
+	const results = await db.collection('todos').find(filter).sort({ createdAt: -1 }).toArray();
 
 	const todos = [];
 	for (const todo of results) {
@@ -23,11 +34,11 @@ export const load: PageServerLoad = async ({ locals }) => {
 		});
 	}
 
-	return { todos };
+	return { todos, category };
 };
 
 export const actions: Actions = {
-	add: async ({ request, locals }) => {
+	add: async ({ params, request, locals }) => {
 		if (!locals.user) {
 			redirect(303, '/');
 		}
@@ -39,12 +50,21 @@ export const actions: Actions = {
 			return fail(400, { error: 'Type something first.' });
 		}
 
+		let categoryId = null;
+		if (params.category) {
+			const category = await findCategory(params.category, locals.user.id);
+			if (!category) {
+				error(404, 'Not found');
+			}
+			categoryId = category.id;
+		}
+
 		await db.collection('todos').insertOne({
 			userId: locals.user.id,
 			text: text.trim(),
 			done: false,
 			createdAt: new Date(),
-			categoryId: null
+			categoryId: categoryId
 		});
 	},
 
@@ -98,5 +118,7 @@ export const actions: Actions = {
 		await db
 			.collection('categories')
 			.deleteOne({ _id: new ObjectId(id), userId: locals.user.id });
+
+		redirect(303, '/todos');
 	}
 };

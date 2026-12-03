@@ -18,6 +18,13 @@
 		}
 	}
 
+	function isCategoryPage(id: string) {
+		if (page.url.pathname === '/todos/' + id || page.url.pathname === '/done/' + id) {
+			return true;
+		}
+		return false;
+	}
+
 	function openNewCategory() {
 		newCategoryDialog.showModal();
 	}
@@ -60,8 +67,8 @@
 			<a
 				href="/todos/{category.id}"
 				class="min-w-0 flex-1 truncate rounded-field px-3 py-1.5 text-sm hover:bg-base-200"
-				class:bg-neutral={page.url.pathname === '/todos/' + category.id}
-				class:text-neutral-content={page.url.pathname === '/todos/' + category.id}
+				class:bg-neutral={isCategoryPage(category.id)}
+				class:text-neutral-content={isCategoryPage(category.id)}
 				onclick={pick}
 			>
 				{category.name}

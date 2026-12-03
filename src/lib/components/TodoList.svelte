@@ -7,11 +7,26 @@
 		categoryId: string | null;
 	};
 
-	let { todos, done }: { todos: Todo[]; done: boolean } = $props();
+	type Category = {
+		id: string;
+		name: string;
+	};
+
+	let { todos, categories, done }: { todos: Todo[]; categories: Category[]; done: boolean } =
+		$props();
 
 	function submitForm(event: Event) {
 		const checkbox = event.currentTarget as HTMLInputElement;
 		checkbox.form?.requestSubmit();
+	}
+
+	function categoryName(id: string | null) {
+		for (const category of categories) {
+			if (category.id === id) {
+				return category.name;
+			}
+		}
+		return '';
 	}
 </script>
 
@@ -33,7 +48,7 @@
 					{todo.text}
 				</a>
 			{:else}
-				<form method="POST" action="/todos?/done" use:enhance class="flex">
+				<form method="POST" action="?/done" use:enhance class="flex">
 					<input type="hidden" name="id" value={todo.id} />
 					<input
 						type="checkbox"
@@ -43,6 +58,15 @@
 					/>
 				</form>
 				<a href="/todo/{todo.id}" class="min-w-0 flex-1 truncate hover:underline">{todo.text}</a>
+			{/if}
+
+			{#if categoryName(todo.categoryId) !== ''}
+				<a
+					href={done ? '/done/' + todo.categoryId : '/todos/' + todo.categoryId}
+					class="badge shrink-0 badge-sm badge-primary"
+				>
+					{categoryName(todo.categoryId)}
+				</a>
 			{/if}
 		</li>
 	{/each}
