@@ -63,5 +63,40 @@ export const actions: Actions = {
 		await db
 			.collection('todos')
 			.updateOne({ _id: new ObjectId(id), userId: locals.user.id }, { $set: { done: true } });
+	},
+
+	createCategory: async ({ request, locals }) => {
+		if (!locals.user) {
+			redirect(303, '/');
+		}
+
+		const formData = await request.formData();
+		const name = formData.get('name');
+
+		if (typeof name !== 'string' || name.trim() === '') {
+			return fail(400, { error: 'Category needs name.' });
+		}
+
+		await db.collection('categories').insertOne({
+			userId: locals.user.id,
+			name: name.trim()
+		});
+	},
+
+	deleteCategory: async ({ request, locals }) => {
+		if (!locals.user) {
+			redirect(303, '/');
+		}
+
+		const formData = await request.formData();
+		const id = formData.get('id');
+
+		if (typeof id !== 'string' || !ObjectId.isValid(id)) {
+			return fail(400, { error: 'Could not find that category.' });
+		}
+
+		await db
+			.collection('categories')
+			.deleteOne({ _id: new ObjectId(id), userId: locals.user.id });
 	}
 };

@@ -1,7 +1,12 @@
 <script lang="ts">
 	import ViewMenu from '#lib/components/ViewMenu.svelte';
 
-	let { label }: { label: string } = $props();
+	type Category = {
+		id: string;
+		name: string;
+	};
+
+	let { label, categories }: { label: string; categories: Category[] } = $props();
 
 	let sheet: HTMLDialogElement;
 
@@ -37,7 +42,7 @@
 
 <dialog bind:this={sheet} class="modal modal-bottom">
 	<div class="modal-box mx-auto max-w-md">
-		<ViewMenu onpick={closeSheet} />
+		<ViewMenu {categories} onpick={closeSheet} />
 	</div>
 	<form method="dialog" class="modal-backdrop">
 		<button>close</button>

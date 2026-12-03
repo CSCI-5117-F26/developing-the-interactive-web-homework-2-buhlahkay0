@@ -21,4 +21,4 @@
 	<TodoList todos={data.todos} done={true} />
 {/if}
 
-<ViewSwitcher label="Done" />
+<ViewSwitcher label="Done" categories={data.categories} />
