@@ -1,5 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
+import { ObjectId } from 'mongodb';
 import { db } from '#lib/server/db.js';
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -45,5 +46,22 @@ export const actions: Actions = {
 			createdAt: new Date(),
 			categoryId: null
 		});
+	},
+
+	done: async ({ request, locals }) => {
+		if (!locals.user) {
+			redirect(303, '/');
+		}
+
+		const formData = await request.formData();
+		const id = formData.get('id');
+
+		if (typeof id !== 'string' || !ObjectId.isValid(id)) {
+			return fail(400, { error: 'Could not find that item.' });
+		}
+
+		await db
+			.collection('todos')
+			.updateOne({ _id: new ObjectId(id), userId: locals.user.id }, { $set: { done: true } });
 	}
 };

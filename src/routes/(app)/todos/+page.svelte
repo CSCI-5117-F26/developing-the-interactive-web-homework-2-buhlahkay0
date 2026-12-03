@@ -3,6 +3,11 @@
 	import { enhance } from '$app/forms';
 
 	let { data, form }: PageProps = $props();
+
+	function submitForm(event: Event) {
+		const checkbox = event.currentTarget as HTMLInputElement;
+		checkbox.form?.requestSubmit();
+	}
 </script>
 
 <svelte:head>
@@ -31,8 +36,17 @@
 {:else}
 	<ul class="mt-4 divide-y divide-base-300 border-y border-base-300">
 		{#each data.todos as todo (todo.id)}
-			<li class="py-3">
-				<a href="/todo/{todo.id}" class="block truncate hover:underline">{todo.text}</a>
+			<li class="flex items-center gap-3 py-3">
+				<form method="POST" action="?/done" use:enhance class="flex">
+					<input type="hidden" name="id" value={todo.id} />
+					<input
+						type="checkbox"
+						class="checkbox checkbox-sm"
+						aria-label="Mark done"
+						onchange={submitForm}
+					/>
+				</form>
+				<a href="/todo/{todo.id}" class="min-w-0 flex-1 truncate hover:underline">{todo.text}</a>
 			</li>
 		{/each}
 	</ul>
